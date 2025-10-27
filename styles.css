@@ -1,0 +1,111 @@
+/* Mobile-first simple styles */
+:root{
+  --bg: #f2f5f8;
+  --card: #ffffff;
+  --primary: #007bff;
+  --muted: #666;
+}
+/* App background and centered phone-like shell */
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  background: var(--bg);
+  color: #111;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app-shell{
+  width: 100%;
+  max-width: 420px; /* mobile width */
+  margin: 18px auto;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(20,20,30,0.08);
+  min-height: calc(100vh - 36px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.app-header{
+  background: linear-gradient(90deg,var(--primary),#0056d6);
+  color: white;
+  padding: env(safe-area-inset-top,12px) 16px 14px 16px;
+}
+.app-title{font-size:18px;font-weight:600}
+
+.app-main{padding:14px}
+fieldset {
+  border-radius: 12px;
+  border: 1px solid #e6eef9;
+  padding: 12px;
+  margin: 8px 0 16px 0;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  border: 1px solid #e1e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  min-width: 88px;
+}
+button.secondary {
+  background: #6c757d;
+}
+
+/* Results area pinned to bottom inside the shell */
+#results {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-height: 42vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--card));
+  border-top: 1px solid #eef3f8;
+  padding: 10px 12px;
+  box-shadow: 0 -6px 18px rgba(10,20,30,0.04);
+}
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #f0f5fa;
+}
+.result-meta {
+  font-size: 14px;
+  color: #222;
+}
+.result-actions button {
+  background: #dc3545;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none;
+  color: #fff;
+}
+
+/* Larger touch targets on small screens */
+@media (max-width: 420px){
+  .app-shell{border-radius:0;min-height:100vh;margin:0}
+  button,input{font-size:17px}
+}
+
+@media(min-width:600px){
+  .app-shell{margin:28px auto}
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PouchDB</title>
+    <meta name="theme-color" content="#007bff">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+  <!-- Apple / mobile meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/192.png">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-title">Registro de Personas</div>
+    </header>
+
+    <main class="app-main">
+    <fieldset>
+      <legend>Agregar</legend>
+      <p><input  id="name" placeholder="Nombre"></p>
+      <p><input  id="age" placeholder="Edad"></p>
+      <p><input  id="email" placeholder="Correo electrónico"></p>
+  <p style="display:flex;gap:8px;"><button id="submit" type="button">Guardar</button></p>
+    </fieldset>
+    </main>
+
+
+    <div id="results" aria-live="polite"></div>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(() => console.log('Service worker registered'))
+          .catch((err) => console.warn('SW registration failed', err));
+      }
+    </script>
+</body>
+</html>
